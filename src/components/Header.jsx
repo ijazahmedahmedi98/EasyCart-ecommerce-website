@@ -1,7 +1,9 @@
 import { BsCart3 } from "react-icons/bs";
 import { CiSearch } from "react-icons/ci";
+import { useNavigate } from "react-router-dom";
 
 export const Header = () => {
+  const navigate = useNavigate()
   return (
     <header className="flex items-center justify-between w-full h-16 px-8 bg-white shadow-sm border-b">
 
@@ -20,7 +22,7 @@ export const Header = () => {
       </div>
 
       <div className="relative cursor-pointer text-gray-700 hover:text-black transition">
-        <BsCart3 className="text-2xl" />
+        <BsCart3 className="text-2xl" onClick={() => navigate("/cart")}/>
       </div>
 
     </header>

@@ -1,6 +1,8 @@
+import { useContext } from "react";
 import { products } from "../constants/products";
-
+import { CartContext } from "../context/CartContext";
 export const Products = () => {
+  const {addToCart} = useContext(CartContext)
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-6 bg-gray-50">
       {products.map((item) => {
@@ -24,7 +26,7 @@ export const Products = () => {
               ${item.price}
             </h4>
 
-            <button className="mt-auto bg-indigo-600 text-white py-2 rounded-xl hover:bg-indigo-700 cursor-pointer">
+            <button onClick={() => addToCart(item)} className="mt-auto bg-indigo-600 text-white py-2 rounded-xl hover:bg-indigo-700 cursor-pointer">
               Add to Cart
             </button>
           </div>
